@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080b12;
+    --panel: #101722;
+    --panel-light: #151f2d;
+    --primary: #00d9ff;
+    --secondary: #687b94;
+    --text: #f1f5f9;
+    --muted: #8190a5;
+    --border: rgba(255,255,255,0.08);
+    --success: #25e6a3;
+    --danger: #ff526b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 0%, #13243a 0%, transparent 45%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    padding: 35px 20px;
+}
+
+#app {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: var(--primary);
+    text-shadow: 0 0 25px rgba(0,217,255,0.3);
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.camera-section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.camera-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #05080d;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#camera,
+#trackingCanvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#trackingCanvas {
+    pointer-events: none;
+}
+
+#status {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.tracking-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.tracking-info > div {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.tracking-info h2 {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+#direction,
+#voice-status {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+#startButton {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary);
+    color: #061019;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#startButton:hover {
+    box-shadow: 0 0 30px rgba(0,217,255,0.25);
+    transform: translateY(-2px);
+}
+
+#startButton:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .tracking-info {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 26px;
+    }
+}
