@@ -3,14 +3,11 @@
 :root {
     --bg: #080b12;
     --panel: #101722;
-    --panel-light: #151f2d;
     --primary: #00d9ff;
-    --secondary: #687b94;
     --text: #f1f5f9;
     --muted: #8190a5;
     --border: rgba(255,255,255,0.08);
     --success: #25e6a3;
-    --danger: #ff526b;
 }
 
 * {
@@ -22,11 +19,11 @@
 body {
     min-height: 100vh;
     background:
-        radial-gradient(circle at 50% 0%, #13243a 0%, transparent 45%),
+        radial-gradient(circle at 50% 0%, #13243a, transparent 45%),
         var(--bg);
     color: var(--text);
     font-family: 'Cairo', sans-serif;
-    padding: 35px 20px;
+    padding: 30px 18px;
 }
 
 #app {
@@ -37,14 +34,14 @@ body {
 
 .header {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
 .header h1 {
     font-family: 'Inter', sans-serif;
-    font-size: 34px;
+    font-size: clamp(25px, 5vw, 38px);
     font-weight: 800;
-    letter-spacing: 5px;
+    letter-spacing: 4px;
     color: var(--primary);
     text-shadow: 0 0 25px rgba(0,217,255,0.3);
 }
@@ -59,28 +56,37 @@ body {
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 18px;
-    padding: 18px;
+    padding: 16px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.3);
 }
 
 .camera-container {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
+    max-height: 70vh;
     background: #05080d;
     border-radius: 12px;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-#camera,
-#trackingCanvas {
+#camera {
     position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    background: #05080d;
 }
 
 #trackingCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
 }
 
@@ -92,7 +98,7 @@ body {
 
 .tracking-info {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
     margin: 20px 0;
 }
@@ -112,7 +118,7 @@ body {
 
 #direction,
 #voice-status {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
     color: var(--primary);
 }
@@ -136,8 +142,16 @@ body {
     transform: translateY(-2px);
 }
 
-#startButton:active {
-    transform: scale(0.98);
+#startButton:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 25px;
 }
 
 @media (max-width: 600px) {
@@ -147,9 +161,5 @@ body {
 
     .tracking-info {
         grid-template-columns: 1fr;
-    }
-
-    .header h1 {
-        font-size: 26px;
     }
 }
