@@ -1,13 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --bg: #080b12;
-    --panel: #101722;
-    --primary: #00d9ff;
-    --text: #f1f5f9;
-    --muted: #8190a5;
-    --border: rgba(255,255,255,0.08);
-    --success: #25e6a3;
+    --bg: #060a13;
+    --panel: #0c1423;
+    --blue: #258cff;
+    --cyan: #00d9ff;
+    --white: #edf5ff;
+    --muted: #8194ae;
+    --border: rgba(70,145,255,.2);
 }
 
 * {
@@ -18,59 +18,65 @@
 
 body {
     min-height: 100vh;
-    background:
-        radial-gradient(circle at 50% 0%, #13243a, transparent 45%),
-        var(--bg);
-    color: var(--text);
+    padding: 24px;
+    color: var(--white);
     font-family: 'Cairo', sans-serif;
-    padding: 30px 18px;
+    background: radial-gradient(ellipse at 50% 0%, #15376b, transparent 55%), var(--bg);
 }
 
 #app {
+    max-width: 1250px;
     width: 100%;
-    max-width: 1100px;
     margin: auto;
 }
 
 .header {
     text-align: center;
-    margin-bottom: 30px;
+    padding: 25px 10px 35px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
 }
 
 .header h1 {
     font-family: 'Inter', sans-serif;
-    font-size: clamp(25px, 5vw, 38px);
+    font-size: clamp(34px, 6vw, 60px);
     font-weight: 800;
-    letter-spacing: 4px;
-    color: var(--primary);
-    text-shadow: 0 0 25px rgba(0,217,255,0.3);
+    letter-spacing: 6px;
+    color: white;
+    text-shadow: 0 0 30px rgba(0,145,255,.6);
 }
 
 .header p {
-    color: var(--muted);
-    font-size: 14px;
-    margin-top: 8px;
+    color: #a9c8ed;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.header span {
+    display: inline-block;
+    margin-top: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--cyan);
 }
 
 .camera-section {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 16px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    background: linear-gradient(145deg, #101d32, #080e19);
+    border: 1px solid rgba(55,145,255,.45);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: 0 0 30px rgba(25,125,255,.15);
 }
 
 .camera-container {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
-    max-height: 70vh;
-    background: #05080d;
-    border-radius: 12px;
+    aspect-ratio: 16 / 9;
+    background: #02050a;
+    border: 1px solid rgba(0,180,255,.35);
+    border-radius: 14px;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 #camera {
@@ -79,7 +85,7 @@ body {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    background: #05080d;
+    background: #02050a;
 }
 
 #trackingCanvas {
@@ -91,72 +97,92 @@ body {
 }
 
 #status {
-    margin-top: 15px;
-    color: var(--muted);
-    font-size: 13px;
+    padding: 14px 8px 4px;
+    color: var(--cyan);
+    font-size: 14px;
 }
 
 .tracking-info {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
+    gap: 16px;
     margin: 20px 0;
 }
 
 .tracking-info > div {
-    background: var(--panel);
+    background: linear-gradient(145deg, #111f34, #0b1220);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
+    border-radius: 16px;
+    padding: 22px;
 }
 
 .tracking-info h2 {
-    font-size: 14px;
     color: var(--muted);
-    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
 }
 
 #direction,
 #voice-status {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--primary);
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--cyan);
+    overflow-wrap: anywhere;
 }
 
 #startButton {
     width: 100%;
     padding: 16px;
-    background: var(--primary);
-    color: #061019;
-    border: none;
-    border-radius: 12px;
-    font-family: inherit;
-    font-size: 16px;
+    border: 1px solid rgba(100,190,255,.5);
+    border-radius: 13px;
+    background: linear-gradient(110deg, #1269db, #079edb);
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 17px;
     font-weight: 800;
     cursor: pointer;
-    transition: 0.25s;
+    transition: .25s;
 }
 
 #startButton:hover {
-    box-shadow: 0 0 30px rgba(0,217,255,0.25);
-    transform: translateY(-2px);
+    filter: brightness(1.2);
+    box-shadow: 0 0 30px rgba(0,145,255,.4);
 }
 
 #startButton:disabled {
-    opacity: 0.6;
+    opacity: .6;
     cursor: wait;
 }
 
 footer {
     text-align: center;
-    color: var(--muted);
-    font-size: 12px;
+    padding: 25px 10px;
     margin-top: 25px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
 }
 
-@media (max-width: 600px) {
+footer p + p {
+    margin-top: 8px;
+    color: var(--blue);
+}
+
+@media (max-width: 700px) {
     body {
-        padding: 20px 12px;
+        padding: 14px 10px;
+    }
+
+    .header h1 {
+        font-size: 35px;
+        letter-spacing: 4px;
+    }
+
+    .camera-container {
+        aspect-ratio: 4 / 3;
     }
 
     .tracking-info {
