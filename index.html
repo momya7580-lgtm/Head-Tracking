@@ -1,187 +1,113 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#060a13">
-
     <title>NEUROTRACK | AI Vision System</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <main id="app">
 
-    <!-- HEADER -->
     <header class="header">
-
         <div class="brand">
             <div class="brand-icon">N</div>
-
             <div>
                 <h1>NEUROTRACK</h1>
                 <p>AI HEAD TRACKING SYSTEM</p>
             </div>
         </div>
-
         <div class="header-status">
             <span class="status-dot"></span>
             <span>VISION TECHNOLOGY</span>
         </div>
-
     </header>
 
-
-    <!-- INTRODUCTION -->
     <section class="intro">
-
         <div>
             <span class="eyebrow">NEXT GENERATION COMPUTER VISION</span>
-
-            <h2>
-                تحكّم أذكى،<br>
-                <span>برؤية اصطناعية.</span>
-            </h2>
-
-            <p>
-                نظام ذكي لتحليل حركة الرأس والتعرف على اتجاهه
-                لحظياً باستخدام الكاميرا والذكاء الاصطناعي.
-            </p>
+            <h2>تحكّم أذكى،<br><span>برؤية اصطناعية.</span></h2>
+            <p>نظام ذكي لتحليل حركة الرأس والتعرف على اتجاهه لحظياً باستخدام الكاميرا والذكاء الاصطناعي.</p>
         </div>
-
     </section>
 
-
-    <!-- MAIN DASHBOARD -->
     <section class="dashboard">
 
-        <!-- CAMERA -->
         <section class="camera-section">
-
             <div class="section-heading">
-
                 <div>
                     <span class="small-label">LIVE CAMERA</span>
                     <h2>منطقة التتبع المباشر</h2>
                 </div>
-
-                <span class="live-badge">
+                <span class="live-badge" id="liveBadge" style="display: none;">
                     <span class="status-dot"></span>
                     LIVE
                 </span>
-
             </div>
 
             <div class="camera-container">
-
-                <video
-                    id="camera"
-                    autoplay
-                    playsinline
-                    muted>
-                </video>
-
+                <video id="camera" autoplay playsinline muted></video>
                 <canvas id="trackingCanvas"></canvas>
-
                 <div class="camera-overlay">
                     <span>NEUROTRACK VISION</span>
                     <span>AI TRACKING</span>
                 </div>
-
             </div>
 
-            <div id="status" role="status">
-                النظام متوقف — اضغط تشغيل للبدء
-            </div>
+            <div id="status" role="status">النظام متوقف — اضغط تشغيل للبدء</div>
 
-            <button id="startButton" type="button">
-                <span>▶</span>
-                تشغيل نظام التتبع
-            </button>
-
+            <button id="startButton" type="button"><span>▶</span> تشغيل نظام التتبع</button>
+            <button id="stopButton" type="button" disabled><span>■</span> إيقاف التتبع</button>
         </section>
 
-
-        <!-- SIDE PANELS -->
         <aside class="side-panel">
-
             <section class="info-card">
-
                 <div class="card-heading">
                     <span class="card-icon">◉</span>
                     <h3>اتجاه الرأس</h3>
                 </div>
-
-                <div id="direction" aria-live="polite">
-                    بانتظار التشغيل
-                </div>
-
+                <div id="direction" aria-live="polite">بانتظار التشغيل</div>
                 <p>الاتجاه المكتشف حالياً</p>
-
             </section>
 
-
             <section class="info-card">
-
                 <div class="card-heading">
                     <span class="card-icon">♫</span>
                     <h3>النظام الصوتي</h3>
                 </div>
-
-                <div id="voice-status">
-                    Voice Ready
-                </div>
-
-                <p>English Voice Recognition Output</p>
-
+                <div id="voice-status">Voice Ready</div>
+                <p>English Speech Output</p>
             </section>
 
-
             <section class="info-card features-card">
-
                 <div class="card-heading">
                     <span class="card-icon">✦</span>
                     <h3>قدرات النظام</h3>
                 </div>
-
                 <ul>
                     <li>تحليل الوجه لحظياً</li>
                     <li>تحديد اتجاه الرأس</li>
                     <li>رسم شبكة الوجه</li>
                     <li>إشعارات صوتية فورية</li>
                 </ul>
-
             </section>
-
         </aside>
 
     </section>
 
-
-    <!-- FOOTER -->
     <footer>
-
-        <div class="footer-brand">
-            NEUROTRACK
-        </div>
-
-        <p>Powered by MediaPipe & JavaScript</p>
-
+        <div class="footer-brand">NEUROTRACK</div>
+        <p>Powered by MediaPipe &amp; JavaScript</p>
         <p>© 2026 NEUROTRACK — AI Vision Technology</p>
-
     </footer>
 
 </main>
 
 <script type="module" src="script.js"></script>
-
 </body>
 </html>
