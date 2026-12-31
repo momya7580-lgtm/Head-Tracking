@@ -9,11 +9,42 @@ const voiceStatus = document.getElementById("voice-status");
 
 let cameraStream = null;
 let systemRunning = false;
+let lastDirection = "";
+
+const speech = window.speechSynthesis;
+
+function speakDirection(direction) {
+
+    if (direction === lastDirection) return;
+
+    lastDirection = direction;
+
+    const words = {
+        right: "Right",
+        left: "Left",
+        up: "Up",
+        down: "Down",
+        center: "Center"
+    };
+
+    const message = new SpeechSynthesisUtterance(words[direction]);
+
+    message.lang = "en-US";
+    message.rate = 1;
+    message.pitch = 1;
+
+    speech.cancel();
+    speech.speak(message);
+
+    voiceStatus.textContent = "Speaking: " + words[direction];
+}
 
 async function startCamera() {
+
     try {
+
         startButton.disabled = true;
-        statusText.textContent = "جاري تشغيل الكاميرا...";
+        statusText.textContent = "Starting camera...";
 
         cameraStream = await navigator.mediaDevices.getUserMedia({
             video: {
@@ -33,19 +64,19 @@ async function startCamera() {
 
         systemRunning = true;
 
-        statusText.textContent = "الكاميرا تعمل بنجاح";
-        directionText.textContent = "بانتظار تحليل حركة الرأس";
-        voiceStatus.textContent = "النظام الصوتي جاهز";
+        statusText.textContent = "Camera connected";
+        directionText.textContent = "Waiting for head tracking...";
+        voiceStatus.textContent = "Voice system ready";
 
-        startButton.textContent = "الكاميرا تعمل";
+        startButton.textContent = "Camera Active";
 
     } catch (error) {
+
         console.error(error);
 
-        statusText.textContent = "تعذر تشغيل الكاميرا";
-        directionText.textContent = "تحقق من صلاحيات الكاميرا";
-
+        statusText.textContent = "Camera access failed";
         startButton.disabled = false;
+
     }
 }
 
